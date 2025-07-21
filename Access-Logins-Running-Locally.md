@@ -1,6 +1,7 @@
 # How to Run Locally
 You can run the weather app locally (frontend) by:
 
+* cd fullstack/
 * npm i
 
 * The npm warn depreciated appears to be because of outdated packages
