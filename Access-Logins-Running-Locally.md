@@ -28,6 +28,6 @@ You can run the weather app locally (frontend) by:
 * double click on the encrypted password it will copy to your clipboard for 12 seconds
 
 # .env
-* create a .env file in backend
+* create a .env file in the fullstack file
 * Copy and paste the following : DATABASE_URL=postgres://postgres:password@localhost:5432/weather NEXT_PUBLIC_API_BASE_URL=http://localhost:3000/
 * The second .env file i used DATABASE_URL=postgres://postgres:mysecretpassword@localhost:5432/postgres NEXT_PUBLIC_API_BASE_URL=http://localhost:3000/Welcome to the weather_station_S2_2025 wiki!
