@@ -7,3 +7,6 @@ Our next step is to each evaluate and identify changes we need to make, improvem
 
 To do: 
 Tylor to set up fake data for old website as we plan on going back to the old websites code.
+
+24/07/2025
+Attendance: Tylor, Rory, Sophie, Bradley, Denise.
