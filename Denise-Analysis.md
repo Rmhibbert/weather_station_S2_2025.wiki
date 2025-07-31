@@ -1,4 +1,4 @@
-### ### Code Issues
+### Code Issues
 
 ## Rate Limiting
 Limits are hardcoded, make them adjustable using settings.
