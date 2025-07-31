@@ -17,5 +17,18 @@ locating the correct location of the api data eg. temp
 
 
 ### Old 2024 repo findings
+The api calls don't allow the data to be accessed freely and i assume the get requests are for creating graphs
 
+Everything is in 1 page
+
+I can access the individual data sets using postman
+
+<img width="841" height="366" alt="image" src="https://github.com/user-attachments/assets/726d83f7-7838-4b2b-8602-e06570661568" />
+
+
+This can also be fetched in the code and displayed
+
+<img width="325" height="196" alt="image" src="https://github.com/user-attachments/assets/d2b69c07-e642-46db-b337-2e418c88a55d" />
+<img width="330" height="62" alt="image" src="https://github.com/user-attachments/assets/6ddbafc5-5714-4cdd-a27a-dbd30917a0f7" />
+<img width="1854" height="308" alt="image" src="https://github.com/user-attachments/assets/2219fdf1-da0a-49cf-a45f-93009a2c7290" />
 
