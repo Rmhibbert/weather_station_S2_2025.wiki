@@ -14,3 +14,12 @@ Attendance: Tylor, Rory, Sophie, Bradley, Denise and Hayden.
 After the last meeting we discovered that the 80% of the web home page was hard coded and was pulling data from a file and not even the data base with the fake data we were setting up. Tylor found the old original website, the original website can fetch data unlike the most resent one so, we are going to revert back to the original website and just fix up the ux on that one instead.
 
 Our next step is to research how to fork the branch from the last commit on the original website safely and then deploy that version.  
+
+# 7/08/2025
+Attendance: Tylor, Bradley, Denise and Hayden.
+
+We went over the current state of the project and caught everyone up on what we did last week. We discussed the current goals for the sprint; what we want to achieve by the end of the 2 weeks.
+* We plan on designing the website using Figma. We started this today in class. 
+* There is an issue when creating a kanban board and issues, we plan on fixing that soon.
+* We wrote up some issues: NavBar, Page template, Isolate data, Footer. 
+* We briefly discussed divvying up the tasks. Will go over this with the rest of the team. 
