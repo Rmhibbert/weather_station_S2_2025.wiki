@@ -23,3 +23,16 @@ We went over the current state of the project and caught everyone up on what we 
 * There is an issue when creating a kanban board and issues, we plan on fixing that soon.
 * We wrote up some issues: NavBar, Page template, Isolate data, Footer. 
 * We briefly discussed divvying up the tasks. Will go over this with the rest of the team. 
+
+# 11/08/2025
+Attendance: Tylor, Rory, Sophie, Bradley, Hayden, Denise. 
+
+We caught everyone up on what we did last week. We discussed the sprint plan and went through everyones individual tasks. 
+* Denise is tasked with creating an About page
+* Tylor and Rory are collaborating on creating individual pages for the data. 
+* Sophie is working on the Navbar
+* Hayden is tasked with improving the about pages, creating buttons and fixing layout. 
+* Bradley is tasked with testing as well as creating a footer for the home page. 
+
+Everyone has created their issues, we have created and attached those issues to a Kanban/Project Board. 
+We are working on our tasks.  
