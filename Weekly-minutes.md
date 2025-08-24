@@ -45,3 +45,4 @@ Attendance: Tylor, Rory, Sophie, Hayden, Denise.
 * Tylors code is to be reviewed by Rory
 * Rorys code is to be reviewed by Tylor
 * Haydens code it to be reviewed by Rory and Tylor 
+* We will begin planning for new projects next sprint and/or finishing this projects tasks. 
