@@ -36,3 +36,12 @@ We caught everyone up on what we did last week. We discussed the sprint plan and
 
 Everyone has created their issues, we have created and attached those issues to a Kanban/Project Board. 
 We are working on our tasks.  
+
+# 21/08/2025
+Attendance: Tylor, Rory, Sophie, Hayden, Denise. 
+* Sophies code has been reviewed by Denise and is ready for merge. 
+* Denises code is being reviewed by Sophie and is ready for merge. 
+* Bradleys code is to be reviewed by Hayden
+* Tylors code is to be reviewed by Rory
+* Rorys code is to be reviewed by Tylor
+* Haydens code it to be reviewed by Rory and Tylor 
