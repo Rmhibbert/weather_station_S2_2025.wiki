@@ -32,3 +32,13 @@ This can also be fetched in the code and displayed
 <img width="330" height="62" alt="image" src="https://github.com/user-attachments/assets/6ddbafc5-5714-4cdd-a27a-dbd30917a0f7" />
 <img width="1854" height="308" alt="image" src="https://github.com/user-attachments/assets/2219fdf1-da0a-49cf-a45f-93009a2c7290" />
 
+
+### Outcome/key findings
+The main takeaway was the removal of the "LIMIT 1" inside the api get requests which was limiting our fetches to only 1 piece of data, this was key to allowing us to access whatever data we needed on each page. see screenshot below.
+
+<img width="460" height="140" alt="image" src="https://github.com/user-attachments/assets/c6b2ef82-9718-4290-bfc5-48df648214dd" />
+
+!UPDATE!
+The sorting order should still be DESC not ASC. This is being addressed in this ticket now.
+https://github.com/Rmhibbert/weather_station_S2_2025/issues/31
+
