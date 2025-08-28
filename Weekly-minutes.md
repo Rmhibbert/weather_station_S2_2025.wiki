@@ -46,3 +46,13 @@ Attendance: Tylor, Rory, Sophie, Hayden, Denise.
 * Rorys code is to be reviewed by Tylor
 * Haydens code it to be reviewed by Rory and Tylor 
 * We will begin planning for new projects next sprint and/or finishing this projects tasks. 
+
+# 28/08/2025
+Attendance: Tylor, Rory, Sophie, Hayden, Denise, Bradley. 
+Today we had a standup and finalised the task breakdown for Sprint 2:
+* Tylor is doing graph UI and page css 
+* Sophie is creating a Global database for everyone to use 
+* Denise is improving the UI of the About page
+* Rory is improving the Co2 webpage. 
+* Bradley is running tests for the updated staging branch
+* Hayden is improving and polishing the homepage as well as creating homepage buttons that lead to the graph pages. 
