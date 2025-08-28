@@ -1,4 +1,4 @@
-# We plan to use the old about us page and keep information's and FAQ. I could change the design if needed. 
+# We are planning to use the old about us page and keep information's and FAQ. I could change the design if needed. 
 
 
 
