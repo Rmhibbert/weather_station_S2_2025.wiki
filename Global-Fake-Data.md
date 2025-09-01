@@ -10,3 +10,20 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:3000/
 ```
 .env files do not get commit to git so to make you life easier you can create a .env.example file in the same place with that code and it'll get committed.
 
+# Connecting to docker
+1. Docker needs to be running in the background for it to work so always make sure you have that open
+2. In your **git bash terminal** on you vscode cd into fullstack folder using `cd /fullstack`
+3. Now run `docker --version` this will make sure that docker is installed 
+4. Now run `docker pull postgres` this downloads the latest PostgreSQL image
+5. Now move to your **open** docker window, head on over to its built in terminal 
+
+<img width="1251" height="719" alt="image" src="https://github.com/user-attachments/assets/e5fcc81d-0020-4a17-98d3-3ce466cc71a5" />
+
+and run `docker run --name local_postgres -e POSTGRES_PASSWORD=password -d -p 5432:5432 postgres` to start PostgreSQL container
+6. while still in the **docker terminal** you can run `docker ps` to check if the container is running
+7. Now back to the **git bash** terminal in vs code run `docker exec -it local_postgres psql -U postgres` This opens the PostgreSQL interactive shell
+8. You will be thrown into a shell session for postgres. 
+9. Now that you in then shell you need to create your local database. Press enter a couple of times in the PostgreSQL interactive shell and run `CREATE DATABASE local_db;`
+10. To enter your local data base run `\c local_db`
+
+Now you are connected to docker
