@@ -119,3 +119,116 @@ CREATE TABLE rainfall_measurement (
     rainfall_mm DECIMAL(5, 4)
 );
 ```
+
+# Adding data 
+````
+-- =========================
+-- 1) Devices (one per sensor)
+-- =========================
+insert into devices (device_id, device_name) values
+  ('temp_humidity_1', 'temp humidity'),  
+  ('pressure_1',      'pressure sensor'),
+  ('wind_1',          'wind sensor'),
+  ('rain_gauge_1',    'rain gauge'),
+  ('dust_1',          'dust sensor'),
+  ('co2_1',           'co2 sensor'),
+  ('gas_1',           'gas sensor')
+on conflict (device_id) do nothing;
+
+-- We’ll use 5 timestamps spaced an hour apart so (device_id, timestamp) stays unique.
+
+-- =========================
+-- 2) Temperature (5 readings)
+-- =========================
+insert into temperature (timestamp, device_id, temperature)
+select
+  now() - interval '1 hour' * (5 - n),
+  'temp_humidity_1',
+  round((random() * 10 + 15)::numeric, 2)   -- 15.00–25.00 °C
+from generate_series(1,5) as n;
+
+-- =========================
+-- 3) Humidity (5 readings) — same device as temperature
+-- =========================
+insert into humidity (timestamp, device_id, humidity)
+select
+  now() - interval '1 hour' * (5 - n),
+  'temp_humidity_1',
+  round((random() * 40 + 40)::numeric, 2)   -- 40–80 %RH
+from generate_series(1,5) as n;
+
+-- =========================
+-- 4) Pressure (5 readings)
+-- =========================
+insert into pressure (timestamp, device_id, pressure)
+select
+  now() - interval '1 hour' * (5 - n),
+  'pressure_1',
+  round((random() * 20 + 1005)::numeric, 2) -- 1005–1025 hPa
+from generate_series(1,5) as n;
+
+-- =========================
+-- 5) Wind (5 readings)
+-- =========================
+-- wind_speed m/s, wind_direction one of: N, NE, E, SE, S, SW, W, NW
+insert into wind (timestamp, device_id, wind_speed, wind_direction)
+select
+  now() - interval '1 hour' * (5 - n),
+  'wind_1',
+  round((random() * 8 + 0.5)::numeric, 3),  -- 0.5–8.5 m/s
+  (array['N','NE','E','SE','S','SW','W','NW'])[(n % 8) + 1]
+from generate_series(1,5) as n;
+
+-- =========================
+-- 6) Rain gauge (5 readings)
+-- =========================
+-- total since last reading (mm) — small showers
+insert into rain_gauge (timestamp, device_id, rain_gauge)
+select
+  now() - interval '1 hour' * (5 - n),
+  'rain_gauge_1',
+  round((random() * 3)::numeric, 2)         -- 0.00–3.00 mm
+from generate_series(1,5) as n;
+
+-- =========================
+-- 7) Dust (5 readings)
+-- =========================
+insert into dust (timestamp, device_id, dust)
+select
+  now() - interval '1 hour' * (5 - n),
+  'dust_1',
+  round((random() * 120 + 10)::numeric, 2)  -- 10–130 µg/m³ (example)
+from generate_series(1,5) as n;
+
+-- =========================
+-- 8) CO₂ (5 readings)
+-- =========================
+insert into co2 (timestamp, device_id, co2_level)
+select
+  now() - interval '1 hour' * (5 - n),
+  'co2_1',
+  round((random() * 800 + 400)::numeric, 2) -- 400–1200 ppm
+from generate_series(1,5) as n;
+
+-- =========================
+-- 9) Gas (5 readings)
+-- =========================
+insert into gas (timestamp, device_id, gas_level)
+select
+  now() - interval '1 hour' * (5 - n),
+  'gas_1',
+  round((random() * 300 + 50)::numeric, 2)  -- 50–350 (arbitrary units/ppm)
+from generate_series(1,5) as n;
+
+-- =========================
+-- 10) rainfall_measurement (5 readings)
+-- =========================
+-- This table has no FK; we’ll still tag readings to the rain gauge device.
+insert into rainfall_measurement (timestamp, device_id, rainfall_mm)
+select
+  now() - interval '1 hour' * (5 - n),
+  'rain_gauge_1',
+  round((random() * 0.8)::numeric, 4)       -- 0.0000–0.8000 mm
+from generate_series(1,5) as n;
+
+````
