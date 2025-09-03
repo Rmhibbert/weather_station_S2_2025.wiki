@@ -12,7 +12,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:3000/
 
 # Connecting to docker
 1. Docker needs to be running in the background for it to work so always make sure you have that open
-2. In your **git bash terminal** on you vscode cd into fullstack folder using `cd /fullstack`
+2. In your **git bash terminal** on you vscode cd into fullstack folder using `cd fullstack/`
 3. Now run `docker --version` this will make sure that docker is installed 
 4. Now run `docker pull postgres` this downloads the latest PostgreSQL image
 5. Now move to your **open** docker window, head on over to its built in terminal 
