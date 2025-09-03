@@ -121,114 +121,126 @@ CREATE TABLE rainfall_measurement (
 ```
 
 # Adding data 
-````
--- =========================
--- 1) Devices (one per sensor)
--- =========================
+
+**Tables**
+```
 insert into devices (device_id, device_name) values
-  ('temp_humidity_1', 'temp humidity'),  
-  ('pressure_1',      'pressure sensor'),
-  ('wind_1',          'wind sensor'),
-  ('rain_gauge_1',    'rain gauge'),
-  ('dust_1',          'dust sensor'),
-  ('co2_1',           'co2 sensor'),
-  ('gas_1',           'gas sensor')
+  ('temp-humidity', 'temp humidity'),       -- shared for temperature + humidity
+  ('pressure',      'pressure sensor'),
+  ('wind',          'wind sensor'),
+  ('rain-gauge',    'rain gauge'),
+  ('dust',          'dust sensor'),
+  ('co2',           'co2 sensor'),
+  ('gas',           'gas sensor')
 on conflict (device_id) do nothing;
+```
+**Config**
 
--- We’ll use 5 timestamps spaced an hour apart so (device_id, timestamp) stays unique.
+```
+\set days 7
+\set per_day 5
+```
 
--- =========================
--- 2) Temperature (5 readings)
--- =========================
-insert into temperature (timestamp, device_id, temperature)
-select
-  now() - interval '1 hour' * (5 - n),
-  'temp_humidity_1',
-  round((random() * 10 + 15)::numeric, 2)   -- 15.00–25.00 °C
-from generate_series(1,5) as n;
+insert into temperature (device_id, timestamp, temperature)
+select 'temp-humidity',
+       (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
+       round((random() * 10 + 15)::numeric, 2)
+from generate_series(0, :days-1) i
+cross join generate_series(1, :per_day) j;
 
--- =========================
--- 3) Humidity (5 readings) — same device as temperature
--- =========================
-insert into humidity (timestamp, device_id, humidity)
-select
-  now() - interval '1 hour' * (5 - n),
-  'temp_humidity_1',
-  round((random() * 40 + 40)::numeric, 2)   -- 40–80 %RH
-from generate_series(1,5) as n;
+**Humidity**
 
--- =========================
--- 4) Pressure (5 readings)
--- =========================
-insert into pressure (timestamp, device_id, pressure)
-select
-  now() - interval '1 hour' * (5 - n),
-  'pressure_1',
-  round((random() * 20 + 1005)::numeric, 2) -- 1005–1025 hPa
-from generate_series(1,5) as n;
+```
+insert into humidity (device_id, "timestamp", humidity)
+select 
+    'temp-humidity',
+    (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
+    round((random() * 40 + 40)::numeric, 2)   -- 40–80 %RH
+from generate_series(0, 6) i
+cross join generate_series(1, 5) j;
+```
 
--- =========================
--- 5) Wind (5 readings)
--- =========================
--- wind_speed m/s, wind_direction one of: N, NE, E, SE, S, SW, W, NW
-insert into wind (timestamp, device_id, wind_speed, wind_direction)
-select
-  now() - interval '1 hour' * (5 - n),
-  'wind_1',
-  round((random() * 8 + 0.5)::numeric, 3),  -- 0.5–8.5 m/s
-  (array['N','NE','E','SE','S','SW','W','NW'])[(n % 8) + 1]
-from generate_series(1,5) as n;
+**Pressure**
 
--- =========================
--- 6) Rain gauge (5 readings)
--- =========================
--- total since last reading (mm) — small showers
-insert into rain_gauge (timestamp, device_id, rain_gauge)
-select
-  now() - interval '1 hour' * (5 - n),
-  'rain_gauge_1',
-  round((random() * 3)::numeric, 2)         -- 0.00–3.00 mm
-from generate_series(1,5) as n;
+```
+insert into pressure (device_id, "timestamp", pressure)
+select 
+    'pressure',
+    (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
+    round((random() * 20 + 1005)::numeric, 2) -- 1005–1025 hPa
+from generate_series(0, 6) i
+cross join generate_series(1, 5) j;
+```
 
--- =========================
--- 7) Dust (5 readings)
--- =========================
-insert into dust (timestamp, device_id, dust)
-select
-  now() - interval '1 hour' * (5 - n),
-  'dust_1',
-  round((random() * 120 + 10)::numeric, 2)  -- 10–130 µg/m³ (example)
-from generate_series(1,5) as n;
+**Wind**
 
--- =========================
--- 8) CO₂ (5 readings)
--- =========================
-insert into co2 (timestamp, device_id, co2_level)
-select
-  now() - interval '1 hour' * (5 - n),
-  'co2_1',
-  round((random() * 800 + 400)::numeric, 2) -- 400–1200 ppm
-from generate_series(1,5) as n;
+```
+insert into wind (device_id, "timestamp", wind_speed, wind_direction)
+select 
+    'wind',
+    (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
+    round((random() * 8 + 0.5)::numeric, 3),  -- 0.5–8.5 m/s
+    (array['N','NE','E','SE','S','SW','W','NW'])[ (floor(random()*8)+1)::int ]
+from generate_series(0, 6) i
+cross join generate_series(1, 5) j;
+```
 
--- =========================
--- 9) Gas (5 readings)
--- =========================
-insert into gas (timestamp, device_id, gas_level)
-select
-  now() - interval '1 hour' * (5 - n),
-  'gas_1',
-  round((random() * 300 + 50)::numeric, 2)  -- 50–350 (arbitrary units/ppm)
-from generate_series(1,5) as n;
+**Rain Gauge**
 
--- =========================
--- 10) rainfall_measurement (5 readings)
--- =========================
--- This table has no FK; we’ll still tag readings to the rain gauge device.
-insert into rainfall_measurement (timestamp, device_id, rainfall_mm)
-select
-  now() - interval '1 hour' * (5 - n),
-  'rain_gauge_1',
-  round((random() * 0.8)::numeric, 4)       -- 0.0000–0.8000 mm
-from generate_series(1,5) as n;
+```
+insert into rain_gauge (device_id, "timestamp", rain_gauge)
+select 
+    'rain-gauge',
+    (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
+    round((random() * 3)::numeric, 2)         -- 0–3 mm
+from generate_series(0, 6) i
+cross join generate_series(1, 5) j;
+```
 
-````
+**Dust**
+
+```
+insert into dust (device_id, "timestamp", dust)
+select 
+    'dust',
+    (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
+    round((random() * 120 + 10)::numeric, 2)  -- 10–130 µg/m³
+from generate_series(0, 6) i
+cross join generate_series(1, 5) j;
+```
+
+**CO**₂
+
+```
+insert into co2 (device_id, "timestamp", co2_level)
+select 
+    'co2',
+    (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
+    round((random() * 800 + 400)::numeric, 2) -- 400–1200 ppm
+from generate_series(0, 6) i
+cross join generate_series(1, 5) j;
+```
+
+**Gas**
+
+```
+insert into gas (device_id, "timestamp", gas_level)
+select 
+    'gas',
+    (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
+    round((random() * 300 + 50)::numeric, 2)  -- 50–350 ppm
+from generate_series(0, 6) i
+cross join generate_series(1, 5) j;
+```
+
+**Rainfall Measurement**
+
+```
+insert into rainfall_measurement (device_id, "timestamp", rainfall_mm)
+select 
+    'rain-gauge',
+    (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
+    round((random() * 0.8)::numeric, 4)       -- 0.0000–0.8000 mm
+from generate_series(0, 6) i
+cross join generate_series(1, 5) j;
+```
