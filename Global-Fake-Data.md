@@ -141,12 +141,16 @@ on conflict (device_id) do nothing;
 \set per_day 5
 ```
 
+**Temperature **
+
+```
 insert into temperature (device_id, timestamp, temperature)
 select 'temp-humidity',
        (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
        round((random() * 10 + 15)::numeric, 2)
 from generate_series(0, :days-1) i
 cross join generate_series(1, :per_day) j;
+```
 
 **Humidity**
 
