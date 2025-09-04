@@ -213,7 +213,7 @@ from generate_series(0, 6) i
 cross join generate_series(1, 5) j;
 ```
 
-**CO**₂
+**CO₂**
 
 ```
 insert into co2 (device_id, "timestamp", co2_level)
@@ -248,3 +248,62 @@ select
 from generate_series(0, 6) i
 cross join generate_series(1, 5) j;
 ```
+
+# Explaining data code
+
+### (current_date - (i || ' day')::interval) + (j * interval '4 hours'),
+
+This is the second column (`timestamp`). It builds a date + time:
+* `current_date` → today at midnight (e.g. `2025-09-04 00:00:00`)
+* `(i || ' day')::interval` → makes an interval of i days.
+> `If i=0` → `'0 day'::interval` → 0 days
+
+> If `i=3` → `'3 day'::interval` → 3 days
+* `current_date - ...` → subtracts those days → goes backwards in time.
+> `i=0` → today
+
+> `i=3` → 3 days ago
+* `(j * interval '4 hours')` → shifts forward within that day by 4, 8, 12, etc. hours.
+> `j=1` → 04:00
+
+> `j=2` → 08:00
+
+> `j=5` → 20:00
+
+Adding them together gives you a timestamp like `2025-09-02 12:00:00`.
+
+### `round((random() * 10 + 15)::numeric, 2)`
+
+this is the third column (`temperature`). It makes a random decimal:
+
+* `random()` → gives 0.0–1.0
+* `* 10` → scales to 0–10
+* `+ 15` → shifts to 15–25
+* `::numeric` → cast to numeric (so we can round properly)
+* `round(..., 2)` → keep 2 decimal places
+
+Example results: `6.42, 22.71, 19.33`
+
+### `from generate_series(0, :days-1) i`
+
+Each `i` = “how many days ago”:
+* `i = 0` → today (**current_date**)
+* `i = 1` → yesterday (**current_date - 1 day**)
+* `i = 6` → 6 days ago
+
+So this part controls the days back.
+
+### `cross join generate_series(1, :per_day) j;`
+
+This generates integers `1 … 5` `if :per_day = 5`.
+
+Each `j` is used to spread readings within a single day.
+Here we multiply `j * interval '4 hours'`, so:
+
+* `j = 1 → 04:00`
+* `j = 2 → 08:00`
+* `j = 3 → 12:00`
+* `j = 4 → 16:00`
+* `j = 5 → 20:00`
+
+So this part controls the number of readings per day and their spacing.
