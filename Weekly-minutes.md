@@ -56,3 +56,10 @@ Today we had a standup and finalised the task breakdown for Sprint 2:
 * Rory is improving the Co2 webpage. 
 * Bradley is running tests for the updated staging branch
 * Hayden is improving and polishing the homepage as well as creating homepage buttons that lead to the graph pages. 
+
+# 09/10/2025
+Attendance: Tylor, Rory, Sophie, Denise, Bradley
+* Tylor is working on connecting and displaying live data with the hardware team. 
+* Denise and Bradley are doing tests everything that we have done so far.
+* Sophie is starting the skeleton of the OPS Baewolf cluster. 
+* Rory is fixing weather station display bugs and errors. 
