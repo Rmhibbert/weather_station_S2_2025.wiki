@@ -63,3 +63,16 @@ Attendance: Tylor, Rory, Sophie, Denise, Bradley
 * Denise and Bradley are doing tests everything that we have done so far.
 * Sophie is starting the skeleton of the OPS Baewolf cluster. 
 * Rory is fixing weather station display bugs and errors. 
+
+# 13/10/2025
+Attendance: Tylor, Rory, Sophie, Denise, Bradley, Hayden
+We had meetings with both Rob and Elise on their respective apps. Caught them up with our progress and asked any questions we had. We came from the meetings with a better understanding of our teams direction.
+
+* Tylor is helping setup webhooks for the sensors to connect to the backend. This is for the weather app. 
+  As well as researching github O Auth for the new OPS baewolf cluster app. 
+* Denise is almost complete with testing for the staging branch of the weather app
+* Sophie is underway with the front end of the Ops baewolf app. 
+  Made issues and shared her plan with the team. 
+* Rory is near completion of all the bugs in the front end of the weather app. 
+* Bradley is near completion of his tests for the graphs of the weather app. 
+* Hayden is underway with coding the front end of the baewolf app. Created issues and working with Sophie. 
