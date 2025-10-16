@@ -69,10 +69,28 @@ Attendance: Tylor, Rory, Sophie, Denise, Bradley, Hayden
 We had meetings with both Rob and Elise on their respective apps. Caught them up with our progress and asked any questions we had. We came from the meetings with a better understanding of our teams direction.
 
 * Tylor is helping setup webhooks for the sensors to connect to the backend. This is for the weather app. 
-  As well as researching github O Auth for the new OPS baewolf cluster app. 
+  As well as researching GitHub O Auth for the new OPS baewolf cluster app. 
 * Denise is almost complete with testing for the staging branch of the weather app
 * Sophie is underway with the front end of the Ops baewolf app. 
   Made issues and shared her plan with the team. 
 * Rory is near completion of all the bugs in the front end of the weather app. 
 * Bradley is near completion of his tests for the graphs of the weather app. 
 * Hayden is underway with coding the front end of the baewolf app. Created issues and working with Sophie. 
+
+# 16/10/2025
+Attendance: Tylor, Rory, Sophie, Denise, Bradley
+
+Today we had an end of sprint standup. We did code reviews and caught up with lecturers on progress. 
+We brainstormed ideas about the presentation and came up with a plan of action. 
+- The poster will have 5 slides.
+- Tylor is talking about the weather station
+- Denise is talking about project management 
+- Rory is talking about the Co2 sensors.
+- Sophie is talking about the Baewolf Cluster Ops project
+- Hayden is talking about the Tools we used during this project.
+
+We went over the overall design of the poster we are going to be using.
+- we decided to use Vengage for the poster design
+- Vengage had a good poster template that we want to use.
+- We brainstormed what goes on the poster. Nothing finalised
+- We decided to collaborate on a GitHub issue, in which we all suggest ideas and update the issue with the posters design as we go. 
