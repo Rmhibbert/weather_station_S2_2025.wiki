@@ -41,9 +41,15 @@ To run the tests locally, open your terminal and navigate to the root of the pro
 
 `cd fullstack`
 
+Install all required packages:
+
+`npm install`
+
 Start the development server:
 
 `npm run dev`
+
+Keep this terminal open while running tests.
 
 Open a new terminal window or tab, and again navigate to the fullstack directory.
 
