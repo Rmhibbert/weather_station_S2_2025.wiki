@@ -10,6 +10,6 @@ The database server IP is 4.200.18.187
 
 <img width="739" height="42" alt="{17735D03-5792-4C34-8263-E45F0CE7B168}" src="https://github.com/user-attachments/assets/e4e287bc-5769-423c-b2ad-be44917f9ad0" />
 
-connect to the database 
+Connect to the database:
 
 <img width="421" height="84" alt="{9FB527D2-969F-4362-91C8-07160D585E3A}" src="https://github.com/user-attachments/assets/3d08d7f8-12af-492b-b123-43f840d9d9db" />
