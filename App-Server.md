@@ -6,9 +6,9 @@ The login details and passwords to all the servers used in this repo (as well as
 Just ask the OPS team or any students that worked on this project for the Keepass password.  
 <img width="508" height="296" alt="{4C969F4A-01E8-45EC-BB8E-8AF05E3C8DB8}" src="https://github.com/user-attachments/assets/2b216ef8-8d9e-4d0f-90a1-14a6510bdb75" />
 
-The database server IP is 4.200.18.187
+The database server IP is 4.200.114.128
 
-<img width="739" height="42" alt="{17735D03-5792-4C34-8263-E45F0CE7B168}" src="https://github.com/user-attachments/assets/e4e287bc-5769-423c-b2ad-be44917f9ad0" />
+<img width="698" height="48" alt="{3EB379BC-8552-4A1D-8120-23595875C4A7}" src="https://github.com/user-attachments/assets/7559bf5f-44cc-4647-ba53-197138eb811d" />
 
 Connect to the database:
 
