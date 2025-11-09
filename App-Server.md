@@ -10,7 +10,7 @@ The database server IP is 4.200.114.128
 
 <img width="698" height="48" alt="{3EB379BC-8552-4A1D-8120-23595875C4A7}" src="https://github.com/user-attachments/assets/7559bf5f-44cc-4647-ba53-197138eb811d" />
 
-Connect to the database:
+Connect to the app server:
 
 <img width="421" height="84" alt="{9FB527D2-969F-4362-91C8-07160D585E3A}" src="https://github.com/user-attachments/assets/3d08d7f8-12af-492b-b123-43f840d9d9db" />
 
