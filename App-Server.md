@@ -14,7 +14,6 @@ Connect to the database:
 
 <img width="421" height="84" alt="{9FB527D2-969F-4362-91C8-07160D585E3A}" src="https://github.com/user-attachments/assets/3d08d7f8-12af-492b-b123-43f840d9d9db" />
 
-The you can edit the database
+The you can edit as required
  
-<img width="390" height="175" alt="{1EA478C4-5A97-466D-82DC-CAA733BA3271}" src="https://github.com/user-attachments/assets/7fa07cc8-7c7d-4ca8-9f79-fd098d610bfd" />
-
+<img width="632" height="66" alt="{F9F32AC0-BC1C-42F0-9B16-032F8B1182A2}" src="https://github.com/user-attachments/assets/2dddbeaf-1dd9-470c-9bdf-37462648a96f" />
