@@ -1,6 +1,6 @@
 Application server Access. 
 You can SSH into the app server using Putty on your local desktop.
-<img width="442" height="314" alt="{60A759D1-6C2C-4489-82C7-70D2177D4C1C}" src="https://github.com/user-attachments/assets/92dd9b1f-c96d-4e12-b044-01b4700324e4" />
+<img width="447" height="293" alt="{F75C235B-4486-49F2-90AD-133CEAEE8705}" src="https://github.com/user-attachments/assets/e500011f-06dd-4beb-b623-2ef26ca50c89" />
 
 The login details and passwords to all the servers used in this repo (as well as TTN) are located in the KeePass.
 Just ask the OPS team or any students that worked on this project for the Keepass password.  
