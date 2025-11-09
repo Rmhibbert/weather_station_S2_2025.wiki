@@ -21,7 +21,16 @@ Database queries showing data successfully inserted
 
 
 
-# TTN paylode decoder fix:
+# Git clone and deployment
+Backup: 
+<img width="902" height="138" alt="image" src="https://github.com/user-attachments/assets/31e66029-bc47-46ce-804b-aa773d66e61c" />
+
+clone new forked repo 
+<img width="940" height="248" alt="image" src="https://github.com/user-attachments/assets/786764d1-bd8e-4942-b724-ae835b9a680c" />
+
+docker build 
+<img width="940" height="273" alt="image" src="https://github.com/user-attachments/assets/c1b8bded-cde3-48c7-a56c-95004fa00110" />
+
 
 
 
